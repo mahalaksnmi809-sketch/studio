@@ -8,6 +8,7 @@ import { TransactionList } from '@/components/app/TransactionList';
 import type { Transaction } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { CategoryChart } from '@/components/app/CategoryChart';
 
 const initialTransactions: Transaction[] = [
   {
@@ -81,7 +82,8 @@ export default function Home() {
             />
             <TransactionForm addTransaction={addTransaction} />
           </div>
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 flex flex-col gap-8">
+            <CategoryChart transactions={transactions} />
             <TransactionList transactions={transactions} />
           </div>
         </div>
